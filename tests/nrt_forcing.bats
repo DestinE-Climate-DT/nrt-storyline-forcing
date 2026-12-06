@@ -50,6 +50,11 @@ records() {
     [[ ${output} == *"no dest host"* ]]
 }
 
+@test "--no-sync needs no local root for the dest dir" {
+    run "${ROOT}/nrt_forcing.sh" --no-sync --dest-dir /no-such-root/x/tco79l137 20170101 20170101
+    [[ ${output} != *"no dest host"* ]]
+}
+
 @test "a dest host makes a dest dir that is not local legitimate" {
     run "${ROOT}/nrt_forcing.sh" --dest-host far-away \
         --dest-dir /no-such-root/x/tco79l137 20170101 20170101

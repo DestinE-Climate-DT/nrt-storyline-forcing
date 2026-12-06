@@ -4,6 +4,7 @@
 .pixi-home/
 inproot/
 logs/
+nrt_preprocess.log
 nrt_forcing.conf
 pixi.lock
 producer/.snakemake/
