@@ -104,7 +104,7 @@ DEST_HOST=${DEST_HOST_ARG:-${NRT_DEST_HOST:-}}
 # No dest host means "ship to this machine". If an absolute --dest-dir's root
 # is not here, that silently becomes a local mkdir of someone else's path and
 # nothing is ever shipped, so refuse before spending the produce.
-if [ -z "${DEST_HOST}" ] && [ "${DEST_DIR#/}" != "${DEST_DIR}" ]; then
+if [ "${SYNC}" = 1 ] && [ -z "${DEST_HOST}" ] && [ "${DEST_DIR#/}" != "${DEST_DIR}" ]; then
     dest_root=${DEST_DIR#/}
     dest_root=/${dest_root%%/*}
     if [ ! -d "${dest_root}" ]; then

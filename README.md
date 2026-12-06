@@ -65,8 +65,8 @@ nrt_forcing.sh --dest-dir DIR [--dest-host HOST] [--plan] [--no-sync] [--expid I
 - `DIR` is the directory the experiment reads; its last component (`tco<N>l137`) sets the grid.
   It is on `--dest-host`, else `NRT_DEST_HOST`, else this machine.
 - `--dest-host` is an alias in **this** machine's ssh config, not the reader's. An absolute `DIR`
-  whose root is missing here and no dest host is refused up front, rather than becoming a local
-  directory nothing is ever shipped to.
+  whose root is missing here and no dest host is refused up front, unless `--no-sync`, rather
+  than becoming a local directory nothing is ever shipped to.
 - `--plan` asks Snakemake what is missing, and the destination which built days it lacks, and
   changes nothing.
 - `--expid` labels logs and metrics only.

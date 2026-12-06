@@ -7,6 +7,7 @@ the command-line interface and the exit codes may change between releases.
 
 ### Fixed
 
+- `--no-sync` accepts an absolute `--dest-dir` whose root is not on this machine.
 - A run killed by a signal (a login session stopped under it) no longer blocks every later run as
   `already_running` (exit 10): its locks are cleared, with a `stale_lock` event, when no Snakemake
   for the clone runs on the host that took them, or, for a lock from another login node, once it
