@@ -1,9 +1,12 @@
 # Changelog
 
-Versions follow [Semantic Versioning](https://semver.org/). While the major version is `0`,
-the command-line interface and the exit codes may change between releases.
+Versions follow [Semantic Versioning](https://semver.org/). From `v1.0.0`, the command-line
+interface, the exit codes and the keys of `nrt_forcing.conf` change only in a new major version.
 
-## Unreleased
+## v1.0.0 - 2026-12-09
+
+First stable release. No setup or environment change: an existing clone moves with
+`git checkout v1.0.0`.
 
 ### Fixed
 

@@ -11,8 +11,8 @@ keywords:
   - Near Real Time (NRT) Storylines
   - Destination Earth
   - Snakemake
-version: 0.1.0-alpha.1
-date-released: 2026-09-17
+version: 1.0.0
+date-released: 2026-12-09
 repository-code: https://github.com/DestinE-Climate-DT/nrt-storyline-forcing
 authors:
   - given-names: Sebastian
