@@ -20,35 +20,56 @@ Planned before `v0.1.0`:
 pins the CDO and ecCodes builds the output bytes depend on. Whichever solve a clone gets, a site
 is accepted only once a known day is proven byte-identical to a reference.
 
-## Quick start
+## Install
+
+Clone outside `$HOME`, to the site's path in [docs/deployment.md](docs/deployment.md): the pixi
+environment is ~45 K files and its package cache as many again.
+
+On a `cds` site, write `~/.cdsapirc` first (see [The CDS route](#the-cds-route)): setup ends
+with the check, which fails without it.
 
 ```bash
-git clone https://github.com/DestinE-Climate-DT/nrt-storyline-forcing.git
-cd nrt-storyline-forcing
+ROOT=/work/<development_project>/$USER/nrt-storyline-forcing   # the site's path
+git clone https://github.com/DestinE-Climate-DT/nrt-storyline-forcing.git "$ROOT"
+cd "$ROOT"
+git checkout <tag>                                    # the latest release in CHANGELOG.md
+# lumi only: the pixi CLI into the clone
+curl -fsSL https://pixi.sh/install.sh | PIXI_HOME=$PWD/.pixi-home PIXI_NO_PATH_UPDATE=1 bash
 ./nrt_forcing_setup.sh --site <site> --account <slurm-account>
-
-# One day, produced and kept here:
-./nrt_forcing.sh --no-sync --dest-dir /any/path/tco79l137 20170101 20170101
 ```
 
 Setup creates `inproot/` and `logs/`, solves the pixi environment (Snakemake, CDO 2.0.3,
 ecCodes), writes `nrt_forcing.conf` from `nrt_forcing.conf.example` and then runs
 `nrt_forcing_check.sh`. It is safe to re-run and never overwrites an existing `nrt_forcing.conf`.
 
+Per-clone values go in `nrt_forcing.conf`, never in a tracked file: an edited `sites/*.conf`
+makes the driver report a `-dirty` version. A shared ERA5 cache is `NRT_ERA5_DIR`. Leave
+`NRT_DEST_HOST` empty unless every run ships to the same other machine: a run without
+`--dest-host` ships there.
+
+Then prove the site on the reference day. `--no-sync` keeps the records in the clone, so
+`--dest-dir` only names the grid:
+
+```bash
+./nrt_forcing.sh --no-sync --dest-dir /tmp/tco79l137 20170101 20170101
+md5sum inproot/storyline_forcing/tco79l137/rlxmlsh201701010000   # 0f7c6add0e3f81647ffb2a308fa65c08
+```
+
+The operational clones, which producer ships to which destination, and how a running clone moves
+to a new release are in [docs/deployment.md](docs/deployment.md); cutting a release is
+[docs/releasing.md](docs/releasing.md).
+
 ### The pixi CLI
 
 Setup needs a `pixi` on `PATH` and installs none. `NRT_PIXI_BIN` in the site conf says where to
 look and may be a list: Levante uses the system install in `/sw/bin`, LUMI looks in the clone
-before `~/.pixi/bin`. To put one in the clone:
-
-```bash
-curl -fsSL https://pixi.sh/install.sh | PIXI_HOME=$PWD/.pixi-home PIXI_NO_PATH_UPDATE=1 bash
-```
+before `~/.pixi/bin`.
 
 The CLI, the environment at `<clone>/.pixi` (~45 K files) and pixi's package cache (a comparable
 set) are separate. Only the environment follows the clone; the cache goes where `PIXI_CACHE_DIR`
 points, else `~/.cache/rattler`, so a site on a machine with a file quota on `$HOME` redirects it
-into the clone. `nrt_forcing_check.sh` checks both locations.
+into the clone. `nrt_forcing_check.sh` checks both locations. To run `pixi` by hand there, export
+the same `PIXI_CACHE_DIR` first, or that one call rebuilds the cache in `$HOME`.
 
 `nrt_forcing_check.sh` also stands alone. It answers "can this machine run the producer" before a
 real day depends on the answer: the pixi environment actually runs, the tools the driver shells
@@ -98,6 +119,13 @@ account that runs the experiment and by anyone else on that machine, writable on
 | `levante` | the local pool, `/pool/data/ERA5` (`1H`) | `compute` | final `E5/` and preliminary `ET/` trees, picked per day by what exists |
 | `lumi` | CDS (`era5_source: cds`, `6H`) | `small` | needs `~/.cdsapirc`; downloads only the four nudging hours and keeps them, in the clone unless `NRT_ERA5_DIR` says otherwise |
 
+Both sites run the CDO chain on the login node (`NRT_LOCAL_COMPUTE=1`), cheaper than the queue it
+would wait in; the partition is used only when that is set to `0`.
+
+A destination on another machine is reached with `ssh -o BatchMode=yes <dest-host>` and rsync,
+so the producing account needs that alias in its own ssh config and a key the destination accepts
+without a prompt. A destination on the producing machine needs neither.
+
 A new machine needs three things: a `sites/<name>.conf`, a `producer/config/config-<name>.yaml`
 naming its ERA5 source, and a proof that a known day is byte-identical to a reference. Then
 `nrt_forcing_check.sh` has to pass on it.
@@ -116,7 +144,8 @@ key: <token>
 
 and the licence accepted **on the `reanalysis-era5-complete` dataset page**, which is a separate
 acceptance from the general CDS terms. Without it every request returns `403 required licences not
-accepted`, which is indistinguishable by status code from a bad token.
+accepted`, which is indistinguishable by status code from a bad token. A new revision of the CDS
+Terms of Use has to be accepted again; until then requests fail with a 403 that names it.
 
 Only the four nudging hours are fetched, so a day costs ~902 MB rather than ~5.41 GB. Both
 parameters come in one request per day, split locally into one file each, and requests go to CDS
