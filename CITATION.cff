@@ -13,6 +13,7 @@ keywords:
   - Snakemake
 version: 1.0.0
 date-released: 2026-12-09
+doi: 10.5281/zenodo.25024736
 repository-code: https://github.com/DestinE-Climate-DT/nrt-storyline-forcing
 authors:
   - given-names: Sebastian

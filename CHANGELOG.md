@@ -3,6 +3,12 @@
 Versions follow [Semantic Versioning](https://semver.org/). From `v1.0.0`, the command-line
 interface, the exit codes and the keys of `nrt_forcing.conf` change only in a new major version.
 
+## Unreleased
+
+### Added
+
+- The concept DOI, which resolves to the latest release, in `CITATION.cff` and the README.
+
 ## v1.0.0 - 2026-12-09
 
 First stable release. No setup or environment change: an existing clone moves with

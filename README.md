@@ -214,6 +214,9 @@ building on an initial version by Paul Gierz. The driver is by Muhammad Shafeequ
 citation order: Sebastian Beyer, Muhammad Shafeeque, Paul Gierz, Miguel Andrés-Martínez (see
 `CITATION.cff`).
 
+Cite the software as [10.5281/zenodo.25024736](https://doi.org/10.5281/zenodo.25024736), the
+concept DOI, which resolves to the latest release. Each release also has its own DOI on Zenodo.
+
 ## License
 
 Apache License 2.0, see `LICENSE` and `NOTICE`.
