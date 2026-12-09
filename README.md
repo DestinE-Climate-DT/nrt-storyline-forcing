@@ -9,9 +9,10 @@ days to the directory a running experiment reads, and checks them again on arriv
 
 ## Status
 
-`v0.1.0-alpha.1`, the first tagged release. The interface may still change before `v0.1.0`.
+`v1.0.0`. The command line, the exit codes and the keys of `nrt_forcing.conf` change only in a
+new major version.
 
-Planned before `v0.1.0`:
+Planned:
 
 - Verification of the field values, not only each day's record set and each record's `dataTime`.
 - Rotation for the per-run logs and `events.jsonl`, which grow without bound.
